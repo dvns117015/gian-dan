@@ -17,7 +17,7 @@ cut(r'<meta name="claude:search.*?>\n')
 cut(r'<link rel="stylesheet" href="https://fonts.*?>\n')
 # iOS trước 17.5 chưa hiểu light-dark(): ghi sẵn hai bảng màu
 pairs = re.findall(r'(--[\w-]+):light-dark\((#\w+),(#\w+)\)', s)
-assert len(pairs) > 10
+assert pairs and len(pairs) == s.count('light-dark(')
 light = ';'.join(f'{k}:{a}' for k, a, b in pairs)
 dark = ';'.join(f'{k}:{b}' for k, a, b in pairs)
 fallback = ('@supports not (color:light-dark(#000,#fff)){:root{%s}@media(prefers-color-scheme:dark){:root{%s}}}\n' % (light, dark))
@@ -36,8 +36,8 @@ head = '''<!doctype html>
 <title>Giãn dần</title>
 <meta name="description" content="Kéo dài dần khoảng cách giữa các lần của một thói quen.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffc6a0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a2230" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#57bd98" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07262a" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Giãn dần"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
@@ -57,7 +57,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 (D / 'index.html').write_text(head + s + tail, 'utf-8')
 (D / 'manifest.webmanifest').write_text(json.dumps({
     'name': 'Giãn dần', 'short_name': 'Giãn dần', 'lang': 'vi', 'id': './', 'start_url': './', 'scope': './',
-    'display': 'standalone', 'background_color': '#ffe6cf', 'theme_color': '#ffc6a0',
+    'display': 'standalone', 'background_color': '#b9f5cb', 'theme_color': '#57bd98',
     'icons': [{'src': f'icon-{n}.png', 'sizes': f'{n}x{n}', 'type': 'image/png'} for n in (192, 512)]
            + [{'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False, indent=1), 'utf-8')
 (D / '.nojekyll').write_text('')
